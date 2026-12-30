@@ -60,32 +60,6 @@ assets/images/hdb.jpg       Queenstown story photography
 .nojekyll                  Serves the static site without Jekyll processing
 ```
 
-## Publish on GitHub Pages
-
-Commit only the public site files. `.agent-harness/` contains local session logs and workspace snapshots and is deliberately ignored. Keep those logs private; use separately sanitized excerpts if you want to demonstrate harness activity.
-
-```bash
-git add .gitignore .nojekyll README.md index.html styles.css script.js assets/
-git diff --cached --stat
-```
-
-After committing and pushing to your demo repository, choose **Settings → Pages → Deploy from a branch**, then select the branch containing the site and **/(root)**. The relative asset paths work under a project URL such as `https://chuanbinp.github.io/froyo-landing/`. Link that URL from the agent-harness README.
-
-The page loads fonts from Google Fonts. Maps and agent-harness links open external sites when clicked. The form stays disabled if JavaScript is unavailable, and its input has no `name` so an address cannot be serialized into a default form URL.
-
-## Before launch — swap these placeholders
-
-The page is a complete demo concept. These details are fictional and should be replaced with the real shop's information:
-
-- Shop name, brand voice and logo
-- Menu names, ingredients, prices and actual dietary/allergen details
-- Opening hours
-- Real contact details (fictional contact links have been removed from this demo)
-- Newsletter form backend (currently only validates and confirms in the browser)
-- Customer quotes and reviewer names; "EST."/founding references were removed, but the review section is illustrative
-- Unit number at Margaret Market (the page deliberately uses the building address only)
-- Google Maps directions link if the real unit/location differs
-
 ## Photography
 
 The bundled photographs were checked against the source images below on 31 December 2026. Each source page identifies the [Unsplash License](https://unsplash.com/license). These are illustrative photos, not photographs of a real Soft Spot shop or its products.
