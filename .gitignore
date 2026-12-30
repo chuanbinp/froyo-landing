@@ -1,0 +1,17 @@
+# Local agent sessions, prompts, tool output and workspace snapshots
+.agent-harness/
+.agents/
+.codex/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Local tooling and OS files
+.DS_Store
+node_modules/
+*.log

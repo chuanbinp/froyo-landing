@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b2b">
+  <meta name="description" content="A fictional froyo shop website built with agent-harness. Explore the interactive menu and cup builder; this demo does not take orders or sign-ups.">
+  <meta property="og:title" content="Soft Spot — agent-harness demo">
+  <meta property="og:description" content="A fictional Queenstown froyo concept built with agent-harness. Interactive demo only; no real shop or sign-ups.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-froyo.svg">
+  <title>Soft Spot — agent-harness demo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,500..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="announcement" aria-label="Shop announcement">
+    <div class="container announcement__inner">
+      <p><span class="announcement__dot" aria-hidden="true"></span>Freshly churned &amp; now open at Margaret Market</p>
+      <a href="#visit">Find us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Soft Spot, home">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="24" fill="#ff7462"/>
+          <path d="M13 27C10 22 13 17 18 17C19 13 25 11 28 14C32 11 37 14 36 18C39 21 38 25 35 27C32 30 27 30 25 27C22 30 19 31 17 30Z" fill="#FFFBF2" stroke="#17392A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M15 30H33L30.5 40C27.5 42 20.5 42 17.5 40Z" fill="#FFFBF2" stroke="#17392A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M20 35H28" stroke="#17392A" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__word">soft spot<small>frozen yoghurt</small></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav__list">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#builder">Build a cup</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+        <div class="nav__mobile-extra">
+          <a class="btn btn--coral" href="#visit">Get directions <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+          <p>Margaret Market · 38 Margaret Drive<br>Open daily from 11am</p>
+        </div>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--small btn--ink" href="#visit">Find us <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <aside class="demo-notice" aria-label="Demo notice">
+      <div class="container demo-notice__inner">
+        <p>Fictional shop · Demo built with agent-harness</p>
+        <a href="https://github.com/chuanbinp/agent-harness">View repo <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Frozen yoghurt · Queenstown, SG</p>
+          <h1 id="hero-title">Your new <em>soft spot</em> in Queenstown.</h1>
+          <p class="hero__lede">Small-batch froyo, churned fresh with live cultures and real fruit. A little tart, a little sweet, and exactly what this weather ordered.</p>
+          <div class="hero__actions">
+            <a class="btn btn--coral btn--large" href="#menu">Meet the menu <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4.5 9.5 9 14l4.5-4.5"/></svg></a>
+            <a class="btn btn--ghost btn--large" href="#visit">Find the shop</a>
+          </div>
+          <ul class="hero__points" aria-label="What makes Soft Spot different">
+            <li>
+              <span class="point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v5M5.6 6.1l3.2 3.2M3 12h5M18.4 6.1l-3.2 3.2M21 12h-5M8.5 21c0-2.8 1.2-4.7 3.5-4.7s3.5 1.9 3.5 4.7"/></svg>
+              </span>
+              Churned daily
+            </li>
+            <li>
+              <span class="point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s7-3.9 7-10.2C19 6.7 15.9 4 12 4S5 6.7 5 10.8C5 17.1 12 21 12 21Z"/><path d="M9 11.2c1.8.1 3.2-.7 4.3-2.5M9.8 14.3c1.6-.1 3-.7 4-1.8"/></svg>
+              </span>
+              Real fruit
+            </li>
+            <li>
+              <span class="point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 20.5c4.4-1.7 7.4-5.4 7.4-9.8-3.9-.1-7 2-8.5 5.5-1.1-1.5-2.7-2.7-4.8-3.3"/><path d="M4.6 17.5c1.8-4 4.8-6.7 9.2-8.2"/></svg>
+              </span>
+              Vegan swirls
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__art">
+          <div class="hero__backdrop" aria-hidden="true">
+            <span class="hero__backdrop-ring"></span>
+          </div>
+          <div class="hero__batch" aria-hidden="true">
+            <span>small batch</span>
+            <strong>big tang</strong>
+            <svg viewBox="0 0 28 28"><path d="M14 2c.8 6.9 4.2 10.4 12 12-7.8 1.6-11.2 5.1-12 12-.8-6.9-4.2-10.4-12-12C9.8 12.4 13.2 8.9 14 2Z"/></svg>
+          </div>
+          <img class="hero__froyo" src="assets/images/hero-froyo.svg" width="640" height="760" alt="A cup of Soft Spot froyo topped with strawberries, mango, blueberries and mint.">
+          <div class="hero__note">
+            <span class="hero__note-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>A little tart.<br>A little sweet.</span>
+          </div>
+          <div class="hero__vegan">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17c3.4-1.4 5.7-4.2 5.7-7.7-3-.1-5.4 1.6-6.6 4.2-.9-1.1-2.1-2-3.7-2.5"/><path d="M4.2 14.6c1.3-3.1 3.7-5.2 7-6.4"/></svg>
+            Vegan coconut swirl, always
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>A LITTLE TART</span><i><svg viewBox="0 0 24 24"><path d="M12 1.8c.8 6.4 4.2 9.8 10.2 10.2C16.2 12.8 12.8 16.2 12 22.2 11.2 15.8 7.8 12.4 1.8 12 7.8 11.6 11.2 8.2 12 1.8Z"/></svg></i><span>A LITTLE SWEET</span><i><svg viewBox="0 0 24 24"><path d="M12 1.8c.8 6.4 4.2 9.8 10.2 10.2C16.2 12.8 12.8 16.2 12 22.2 11.2 15.8 7.8 12.4 1.8 12 7.8 11.6 11.2 8.2 12 1.8Z"/></svg></i><span>A LOT QUEENSTOWN</span><i><svg viewBox="0 0 24 24"><path d="M12 1.8c.8 6.4 4.2 9.8 10.2 10.2C16.2 12.8 12.8 16.2 12 22.2 11.2 15.8 7.8 12.4 1.8 12 7.8 11.6 11.2 8.2 12 1.8Z"/></svg></i>
+          <span>A LITTLE TART</span><i><svg viewBox="0 0 24 24"><path d="M12 1.8c.8 6.4 4.2 9.8 10.2 10.2C16.2 12.8 12.8 16.2 12 22.2 11.2 15.8 7.8 12.4 1.8 12 7.8 11.6 11.2 8.2 12 1.8Z"/></svg></i><span>A LITTLE SWEET</span><i><svg viewBox="0 0 24 24"><path d="M12 1.8c.8 6.4 4.2 9.8 10.2 10.2C16.2 12.8 12.8 16.2 12 22.2 11.2 15.8 7.8 12.4 1.8 12 7.8 11.6 11.2 8.2 12 1.8Z"/></svg></i><span>A LOT QUEENSTOWN</span><i><svg viewBox="0 0 24 24"><path d="M12 1.8c.8 6.4 4.2 9.8 10.2 10.2C16.2 12.8 12.8 16.2 12 22.2 11.2 15.8 7.8 12.4 1.8 12 7.8 11.6 11.2 8.2 12 1.8Z"/></svg></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The line-up</p>
+            <h2 id="menu-title">Pick your <em>happy place.</em></h2>
+          </div>
+          <p class="section-heading__lede">Four house builds to start. Every one begins with our signature tart swirl — or swap in vegan coconut, black sesame or today's seasonal flavour.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="flavor-card reveal">
+            <div class="flavor-card__media flavor-card__media--mint">
+              <img src="assets/images/flavor-original.jpg" width="1200" height="800" loading="lazy" alt="A bowl of creamy yoghurt topped with berries, seeds and granola.">
+              <span class="tag">The classic</span>
+            </div>
+            <div class="flavor-card__body">
+              <div class="flavor-card__title-row">
+                <h3>The Original</h3>
+                <p class="price">$7.50</p>
+              </div>
+              <p class="flavor-card__desc">Our signature tart swirl, fresh berries, toasted oat crumble and a ribbon of local honey.</p>
+              <ul class="ingredients" aria-label="Ingredients">
+                <li>Signature tart</li><li>Mixed berries</li><li>Oat crumble</li><li>Local honey</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="flavor-card reveal" style="--reveal-delay: 80ms">
+            <div class="flavor-card__media flavor-card__media--butter">
+              <img src="assets/images/flavor-mango.jpg" width="1200" height="1800" loading="lazy" alt="Froyo in a paper cup topped with diced mango and a flower.">
+              <span class="tag">Sunshine in a cup</span>
+            </div>
+            <div class="flavor-card__body">
+              <div class="flavor-card__title-row">
+                <h3>Mango Tango</h3>
+                <p class="price">$8.20</p>
+              </div>
+              <p class="flavor-card__desc">Signature tart with ripe mango, coconut crisp and a bright hit of calamansi lime zest.</p>
+              <ul class="ingredients" aria-label="Ingredients">
+                <li>Signature tart</li><li>Ripe mango</li><li>Coconut crisp</li><li>Calamansi zest</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="flavor-card reveal" style="--reveal-delay: 160ms">
+            <div class="flavor-card__media flavor-card__media--pink">
+              <img src="assets/images/flavor-pink.jpg" width="1200" height="1800" loading="lazy" alt="A glass bowl of bright pink strawberry frozen yoghurt.">
+              <span class="tag">Pretty in pink</span>
+            </div>
+            <div class="flavor-card__body">
+              <div class="flavor-card__title-row">
+                <h3>Pink Guava</h3>
+                <p class="price">$8.50</p>
+              </div>
+              <p class="flavor-card__desc">Strawberry swirl, pink guava coulis, fresh strawberries and white chocolate crumble.</p>
+              <ul class="ingredients" aria-label="Ingredients">
+                <li>Strawberry swirl</li><li>Pink guava</li><li>Strawberries</li><li>White choc crumble</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="flavor-card reveal" style="--reveal-delay: 240ms">
+            <div class="flavor-card__media flavor-card__media--dark">
+              <img src="assets/images/flavor-afterhours.jpg" width="1200" height="795" loading="lazy" alt="A glass bowl of froyo topped with strawberries, mango and chocolate sauce.">
+              <span class="tag">Date-night energy</span>
+            </div>
+            <div class="flavor-card__body">
+              <div class="flavor-card__title-row">
+                <h3>After Hours</h3>
+                <p class="price">$8.80</p>
+              </div>
+              <p class="flavor-card__desc">Signature tart, strawberries, mango and a properly generous dark chocolate drizzle.</p>
+              <ul class="ingredients" aria-label="Ingredients">
+                <li>Signature tart</li><li>Strawberries</li><li>Mango</li><li>Dark chocolate</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="pricing-bar reveal" role="group" aria-label="Everyday sizes and prices">
+          <div class="pricing-bar__item">
+            <span class="pricing-bar__label">Little softie</span>
+            <strong>$5.50</strong>
+            <span class="pricing-bar__desc">1 swirl · 2 toppings</span>
+          </div>
+          <div class="pricing-bar__item">
+            <span class="pricing-bar__label">The regular</span>
+            <strong>$7.50</strong>
+            <span class="pricing-bar__desc">1 swirl · 3 toppings</span>
+          </div>
+          <div class="pricing-bar__item">
+            <span class="pricing-bar__label">Big soft energy</span>
+            <strong>$9.50</strong>
+            <span class="pricing-bar__desc">2 swirls · 4 toppings</span>
+          </div>
+          <div class="pricing-bar__item">
+            <span class="pricing-bar__label">Make it a waffle bowl</span>
+            <strong>+$2</strong>
+            <span class="pricing-bar__desc">Swap any cup, any time</span>
+          </div>
+        </div>
+
+        <p class="menu__note">Extra toppings 80¢ each · Premium swirls +$1 · Gluten-free and dairy-free options available. <a href="#builder">Build your cup below <span aria-hidden="true">↓</span></a></p>
+      </div>
+    </section>
+
+    <!-- Builder -->
+    <section class="section builder" id="builder" aria-labelledby="builder-title">
+      <div class="container builder__grid">
+        <div class="builder__intro">
+          <p class="eyebrow">Build a cup</p>
+          <h2 id="builder-title">Your cup. <em>Your rules.</em></h2>
+          <p class="builder__lede">Start with The Regular at $7.50. Pick a swirl, pile on your first three toppings free, then finish with a drizzle. We'll do the scooping.</p>
+
+          <div class="builder-group">
+            <div class="builder-group__head">
+              <span class="builder-group__num">01</span>
+              <h3 id="swirl-label">Choose your swirl</h3>
+              <span class="builder-group__hint">pick one</span>
+            </div>
+            <div class="chips" role="group" aria-labelledby="swirl-label" data-group="swirl">
+              <button class="chip is-selected" type="button" data-value="tart" data-label="Signature Tart" data-price="0" data-color="#fff7e7" aria-pressed="true">Signature Tart</button>
+              <button class="chip" type="button" data-value="sesame" data-label="Black Sesame" data-price="1" data-color="#b7b2ad" aria-pressed="false">Black Sesame <span class="chip__extra">+$1</span></button>
+              <button class="chip" type="button" data-value="coconut" data-label="Vegan Coconut" data-price="1" data-color="#f0e7d7" aria-pressed="false">Vegan Coconut <span class="chip__extra">+$1</span></button>
+            </div>
+          </div>
+
+          <div class="builder-group">
+            <div class="builder-group__head">
+              <span class="builder-group__num">02</span>
+              <h3 id="topping-label">Pile on toppings</h3>
+              <span class="builder-group__hint">first 3 free · up to 5</span>
+            </div>
+            <div class="chips" role="group" aria-labelledby="topping-label" data-group="topping">
+              <button class="chip is-selected" type="button" data-value="strawberries" data-label="Strawberries" data-color="#f55c69" aria-pressed="true">Strawberries</button>
+              <button class="chip" type="button" data-value="mango" data-label="Mango" data-color="#ffc33f" aria-pressed="false">Mango</button>
+              <button class="chip" type="button" data-value="mochi" data-label="Mochi bites" data-color="#fffaf0" aria-pressed="false">Mochi bites</button>
+              <button class="chip is-selected" type="button" data-value="coconut" data-label="Toasted coconut" data-color="#ead6b8" aria-pressed="true">Toasted coconut</button>
+              <button class="chip" type="button" data-value="pistachio" data-label="Pistachio" data-color="#a9c66c" aria-pressed="false">Pistachio</button>
+              <button class="chip" type="button" data-value="crumble" data-label="Sea-salt crumble" data-color="#d8a660" aria-pressed="false">Sea-salt crumble</button>
+              <button class="chip" type="button" data-value="brownie" data-label="Brownie chunks" data-color="#6b4638" aria-pressed="false">Brownie chunks</button>
+              <button class="chip" type="button" data-value="lychee" data-label="Lychee jelly" data-color="#f8d9dc" aria-pressed="false">Lychee jelly</button>
+            </div>
+            <p class="builder-message" id="builder-message" role="status" aria-live="polite">First three toppings are on us. Extra toppings are 80¢ each.</p>
+          </div>
+
+          <div class="builder-group">
+            <div class="builder-group__head">
+              <span class="builder-group__num">03</span>
+              <h3 id="drizzle-label">Finish with a drizzle</h3>
+              <span class="builder-group__hint">pick one · on us</span>
+            </div>
+            <div class="chips" role="group" aria-labelledby="drizzle-label" data-group="drizzle">
+              <button class="chip is-selected" type="button" data-value="honey" data-label="Local honey" aria-pressed="true">Local honey</button>
+              <button class="chip" type="button" data-value="gula" data-label="Gula melaka" aria-pressed="false">Gula melaka</button>
+              <button class="chip" type="button" data-value="chocolate" data-label="Dark chocolate" aria-pressed="false">Dark chocolate</button>
+              <button class="chip" type="button" data-value="calamansi" data-label="Calamansi curd" aria-pressed="false">Calamansi curd</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ticket reveal" aria-labelledby="ticket-heading">
+          <div class="ticket__top">
+            <p class="ticket__kicker">Your softie</p>
+            <span class="ticket__size">The Regular</span>
+          </div>
+          <div class="ticket__stage">
+            <div class="ticket__cup" id="ticket-cup" style="--scoop: #fff7e7">
+              <div class="ticket__swirl" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="ticket__base"><span>soft spot</span></div>
+              <span class="ticket__sprinkle ticket__sprinkle--a" aria-hidden="true"></span>
+              <span class="ticket__sprinkle ticket__sprinkle--b" aria-hidden="true"></span>
+              <span class="ticket__sprinkle ticket__sprinkle--c" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="ticket__body">
+            <h2 class="ticket__title" id="ticket-heading">Signature Tart + 2 toppings</h2>
+            <ul class="ticket__items" id="ticket-items">
+              <li><span>Swirl</span><strong>Signature Tart</strong></li>
+              <li><span>Toppings</span><strong>Strawberries, Toasted coconut</strong></li>
+              <li><span>Drizzle</span><strong>Local honey</strong></li>
+            </ul>
+            <div class="ticket__total">
+              <div>
+                <span>Total</span>
+                <small>Includes 3 toppings</small>
+              </div>
+              <strong id="ticket-total">$7.50</strong>
+            </div>
+            <div class="ticket__actions">
+              <button class="btn btn--ink btn--full" type="button" id="builder-reset">Start over</button>
+              <a class="ticket__link" href="#visit">Save it for later? Show this at the counter <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+            </div>
+          </div>
+          <p class="sr-only" id="builder-status" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__collage reveal">
+          <div class="story__photo-frame">
+            <img src="assets/images/hdb.jpg" width="1400" height="1750" loading="lazy" alt="A teal and white HDB apartment block in Singapore against a pale blue sky.">
+          </div>
+          <div class="story__stamp" aria-hidden="true">
+            <span>QUEENSTOWN</span>
+            <strong>SG</strong>
+            <span>FROYO · DAILY</span>
+          </div>
+          <div class="story__mrt-card">
+            <span class="story__mrt-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M8 7h8M8 11h8M8 18l-2 3M16 18l2 3M8.5 15h.01M15.5 15h.01"/></svg>
+            </span>
+            <p><strong>5-minute walk</strong><span>from Queenstown MRT</span></p>
+          </div>
+          <p class="story__caption">A familiar corner of Queenstown, with something cold in the middle.</p>
+        </div>
+
+        <div class="story__copy">
+          <p class="eyebrow">Why we're here</p>
+          <h2 id="story-title">Made for the <em>Queenstown slow-down.</em></h2>
+          <p class="story__lede">Queenstown knows how to take it slow. Morning walks, kopi after rain, and now a cold cup for the in-between hours.</p>
+          <p>We churn our froyo in small batches at Margaret Market, using live cultures, real fruit and a lighter hand with sugar. The result is creamy, properly tangy, and made to be eaten before it melts.</p>
+          <p>Pull up a stool, bring the kids, or take yours for a walk. We're here every day — and we'll always save you a taste.</p>
+
+          <div class="story__values">
+            <div class="story__value">
+              <span class="story__value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 14h16M6 14a6 6 0 0 1 12 0M8 18h8M12 4v2"/></svg>
+              </span>
+              <h3>Small batch</h3>
+              <p>Churned fresh before lunch, never stored for ages.</p>
+            </div>
+            <div class="story__value">
+              <span class="story__value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 3h10M9 3v5.5L5.5 16a3 3 0 0 0 2.8 4h7.4a3 3 0 0 0 2.8-4L15 8.5V3M7.5 14h9"/></svg>
+              </span>
+              <h3>Live cultures</h3>
+              <p>Creamy, gut-friendly and properly tangy.</p>
+            </div>
+            <div class="story__value">
+              <span class="story__value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s7-3.9 7-10.2C19 6.7 15.9 4 12 4S5 6.7 5 10.8C5 17.1 12 21 12 21Z"/><path d="M9 11.2c1.8.1 3.2-.7 4.3-2.5"/></svg>
+              </span>
+              <h3>Real fruit</h3>
+              <p>No flavour powders. No shortcuts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Neighbourhood love -->
+    <section class="love" aria-labelledby="love-title">
+      <div class="container">
+        <div class="love__heading">
+          <div>
+            <p class="eyebrow">Neighbourhood notes</p>
+            <h2 id="love-title">Word travels <em>fast.</em></h2>
+          </div>
+          <p>Illustrative testimonials for this fictional concept. These quotes and names are sample content, not real customer reviews.</p>
+        </div>
+        <div class="love__grid">
+          <figure class="quote-card reveal">
+            <div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg></div>
+            <blockquote>“Finally, proper tart froyo this side of town. The gula melaka drizzle is dangerous.”</blockquote>
+            <figcaption><span class="avatar avatar--coral">N</span><div><strong>Nadia</strong><span>Dawson</span></div></figcaption>
+          </figure>
+          <figure class="quote-card reveal" style="--reveal-delay: 90ms">
+            <div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg></div>
+            <blockquote>“Brought the kids after school and ended up staying an hour. The mango one disappeared before I got a spoon in.”</blockquote>
+            <figcaption><span class="avatar avatar--mint">M</span><div><strong>Marcus</strong><span>Tanglin Halt</span></div></figcaption>
+          </figure>
+          <figure class="quote-card reveal" style="--reveal-delay: 180ms">
+            <div class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg><svg viewBox="0 0 20 20"><path d="m10 1.7 2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.72l-5.1 2.68.97-5.68L1.75 7.7l5.7-.83L10 1.7Z"/></svg></div>
+            <blockquote>“So glad there's a vegan swirl that actually tastes like something. This is my new after-run stop.”</blockquote>
+            <figcaption><span class="avatar avatar--butter">P</span><div><strong>Priya</strong><span>Queenstown</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="container visit__grid">
+        <div class="visit__copy">
+          <p class="eyebrow">Come through</p>
+          <h2 id="visit-title">Come get <em>cold</em> with us.</h2>
+          <p class="visit__lede">We're tucked inside Margaret Market, a short stroll from Queenstown MRT. Follow the smell of fresh waffle cones — or just the crowd.</p>
+
+          <div class="visit__info">
+            <div class="visit__block">
+              <span class="visit__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s7-3.9 7-10.2C19 6.7 15.9 4 12 4S5 6.7 5 10.8C5 17.1 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></svg>
+              </span>
+              <div>
+                <h3>Find the shop</h3>
+                <address>Margaret Market<br>38 Margaret Drive<br>Singapore 141038</address>
+              </div>
+            </div>
+
+            <div class="visit__block">
+              <span class="visit__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              </span>
+              <div>
+                <h3>Opening hours</h3>
+                <dl class="hours">
+                  <div><dt>Mon – Thu</dt><dd>11am – 9pm</dd></div>
+                  <div><dt>Fri – Sat</dt><dd>11am – 10pm</dd></div>
+                  <div><dt>Sunday</dt><dd>11am – 9pm</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="visit__block">
+              <span class="visit__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M8 7.5h8M8 11.5h8M8 18l-2 3M16 18l2 3M8.5 15h.01M15.5 15h.01"/></svg>
+              </span>
+              <div>
+                <h3>Getting here</h3>
+                <p>5-minute walk from Queenstown MRT. Bus stops along Commonwealth Avenue are right outside. Limited street parking nearby.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="visit__actions">
+            <a class="btn btn--coral btn--large" href="https://www.google.com/maps/search/?api=1&query=Margaret+Market+38+Margaret+Drive+Singapore+141038" target="_blank" rel="noopener">Get directions <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+          </div>
+          <p class="visit__contact">Fictional shop and opening hours. Margaret Market is a real place used as the setting; this demo is not affiliated with the market.</p>
+        </div>
+
+        <div class="visit__map reveal" role="img" aria-label="Stylised map showing Soft Spot at Margaret Market, a five-minute walk from Queenstown MRT station.">
+          <svg viewBox="0 0 600 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="mapDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#173b2b" opacity=".13"/></pattern>
+              <filter id="pinShadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#173b2b" flood-opacity=".2"/></filter>
+            </defs>
+            <rect width="600" height="560" rx="32" fill="#d7e8dc"/>
+            <rect width="600" height="560" rx="32" fill="url(#mapDots)"/>
+
+            <!-- little parks -->
+            <path d="M20 280C66 255 122 260 155 302C190 345 151 404 96 403C49 402 23 368 20 280Z" fill="#b9d9c2"/>
+            <path d="M490 44C536 52 572 88 572 132C533 144 493 122 474 86C466 70 474 52 490 44Z" fill="#b9d9c2"/>
+            <path d="M475 460C506 452 553 463 579 486L580 555H462C454 520 456 484 475 460Z" fill="#b9d9c2"/>
+
+            <!-- roads -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M-30 385C92 347 261 352 385 327C480 308 544 283 640 268" stroke="#fff9ed" stroke-width="64"/>
+              <path d="M-30 385C92 347 261 352 385 327C480 308 544 283 640 268" stroke="#173b2b" stroke-width="2.5" stroke-dasharray="12 18" opacity=".25"/>
+              <path d="M344 -30C319 100 312 223 340 326C364 415 393 495 422 610" stroke="#fff9ed" stroke-width="46"/>
+              <path d="M344 -30C319 100 312 223 340 326C364 415 393 495 422 610" stroke="#173b2b" stroke-width="2" stroke-dasharray="10 18" opacity=".2"/>
+              <path d="M105 -30C136 96 158 211 145 329C133 437 104 513 92 610" stroke="#fff9ed" stroke-width="40"/>
+              <path d="M606 109C516 136 456 181 393 234C352 269 320 293 285 316" stroke="#fff9ed" stroke-width="34"/>
+              <path d="M18 119C93 147 188 165 280 155C340 147 380 143 410 137" stroke="#fff9ed" stroke-width="30"/>
+              <path d="M476 -10C466 85 472 173 506 253C536 322 566 372 610 432" stroke="#fff9ed" stroke-width="30"/>
+            </g>
+
+            <!-- estate blocks -->
+            <g stroke="#173b2b" stroke-width="1.5" opacity=".9">
+              <rect x="190" y="44" width="62" height="44" rx="8" fill="#ffd35c"/>
+              <rect x="200" y="100" width="42" height="38" rx="7" fill="#ffbbc9"/>
+              <rect x="394" y="46" width="46" height="48" rx="7" fill="#fff9ed"/>
+              <rect x="404" y="123" width="66" height="34" rx="7" fill="#ffbbca"/>
+              <rect x="180" y="199" width="58" height="52" rx="8" fill="#fff9ed"/>
+              <rect x="52" y="220" width="55" height="42" rx="8" fill="#ffd35c"/>
+              <rect x="485" y="194" width="55" height="40" rx="8" fill="#ffd35c"/>
+              <rect x="487" y="282" width="50" height="46" rx="8" fill="#fff9ed"/>
+              <rect x="62" y="450" width="58" height="46" rx="8" fill="#fff9ed"/>
+              <rect x="155" y="458" width="76" height="42" rx="8" fill="#ffbbca"/>
+            </g>
+
+            <!-- labels -->
+            <g font-family="DM Sans, Arial, sans-serif" font-weight="700" fill="#173b2b">
+              <text x="37" y="165" font-size="11" letter-spacing="1.6" opacity=".62">DAWSON</text>
+              <text x="102" y="418" font-size="11" letter-spacing="1.6" opacity=".62" transform="rotate(-12 102 418)">COMMONWEALTH AVE</text>
+              <text x="363" y="72" font-size="11" letter-spacing="1.6" opacity=".62" transform="rotate(80 363 72)">MARGARET DR</text>
+              <text x="447" y="365" font-size="10" letter-spacing="1.4" opacity=".62" transform="rotate(-54 447 365)">QUEENSWAY</text>
+            </g>
+
+            <!-- MRT -->
+            <g transform="translate(480 470)">
+              <rect x="-18" y="-18" width="36" height="36" rx="10" fill="#173b2b"/>
+              <path d="M-9 -7h18M-9 1h18M-9 9h10" stroke="#fff9ed" stroke-width="3" stroke-linecap="round"/>
+              <rect x="-88" y="32" width="176" height="44" rx="12" fill="#173b2b"/>
+              <text x="0" y="59" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff9ed" letter-spacing=".8">QUEENSTOWN MRT</text>
+            </g>
+
+            <!-- walking route -->
+            <path d="M445 440C412 422 390 388 383 351C379 334 381 313 383 296" fill="none" stroke="#ff6b57" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 15"/>
+
+            <!-- pin -->
+            <g filter="url(#pinShadow)">
+              <ellipse cx="380" cy="257" rx="52" ry="20" fill="#173b2b" opacity=".16"/>
+              <path d="M380 282C380 282 425 235 425 202C425 176 405 155 380 155C355 155 335 176 335 202C335 235 380 282 380 282Z" fill="#ff6b57" stroke="#173b2b" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="380" cy="202" r="25" fill="#fff9ed" stroke="#173b2b" stroke-width="4"/>
+              <path d="M369 211C365 204 369 197 375 198C378 192 387 191 390 196C396 197 397 203 394 207C390 212 384 211 381 208C378 212 372 214 369 211Z" fill="#fff9ed" stroke="#173b2b" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M369 211H393L390 222C386 225 377 225 373 222Z" fill="#ffd35c" stroke="#173b2b" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(380 278)">
+              <rect x="-82" y="6" width="164" height="54" rx="16" fill="#173b2b"/>
+              <text x="0" y="29" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd35c" letter-spacing="1.4">SOFT SPOT</text>
+              <text x="0" y="46" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="600" fill="#fff9ed">Margaret Market</text>
+            </g>
+
+            <!-- compass -->
+            <g transform="translate(544 74)">
+              <circle r="28" fill="#fff9ed" stroke="#173b2b" stroke-width="2"/>
+              <path d="M0 -17 6 2 0 -2 -6 2Z" fill="#ff6b57" stroke="#173b2b" stroke-width="1.5" stroke-linejoin="round"/>
+              <text x="0" y="20" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#173b2b">N</text>
+            </g>
+          </svg>
+          <div class="visit__route-chip">
+            <span class="visit__route-dot" aria-hidden="true"></span>
+            <span><strong>5 min</strong> from Queenstown MRT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Club -->
+    <section class="club" id="club" aria-labelledby="club-title">
+      <div class="club__decor club__decor--one" aria-hidden="true"></div>
+      <div class="club__decor club__decor--two" aria-hidden="true"></div>
+      <div class="container club__inner">
+        <div class="club__copy">
+          <p class="eyebrow">The Soft Club</p>
+          <h2 id="club-title">Good things come to those who <em>join.</em></h2>
+          <p>First dibs on seasonal swirls, a free birthday cup and the occasional queue-skipping pass. No spam — just the good stuff.</p>
+        </div>
+        <form class="club__form" id="club-form" novalidate>
+          <fieldset id="club-fields" disabled>
+          <legend>Try the Soft Club demo</legend>
+          <label for="club-email">Demo email address</label>
+          <div class="club__field">
+            <input type="email" id="club-email" inputmode="email" autocomplete="off" placeholder="you@example.com" aria-describedby="club-note club-error" required>
+            <button class="btn btn--ink" type="submit">Count me in <span aria-hidden="true">→</span></button>
+          </div>
+          </fieldset>
+          <p class="club__note" id="club-note">Demo only. Try you@example.com. No email is sent or saved.</p>
+          <noscript><p class="club__note">Enable JavaScript to try the demo form.</p></noscript>
+          <p class="club__error" id="club-error" role="alert" hidden>Please pop in a valid email address.</p>
+          <p class="club__success" id="club-success" role="status" hidden>Demo complete! No email was sent or saved, and no subscription was created.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__main">
+        <div class="site-footer__brand">
+          <a class="brand brand--footer" href="#top" aria-label="Soft Spot, back to top">
+            <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#ff7462"/>
+              <path d="M13 27C10 22 13 17 18 17C19 13 25 11 28 14C32 11 37 14 36 18C39 21 38 25 35 27C32 30 27 30 25 27C22 30 19 31 17 30Z" fill="#FFFBF2" stroke="#17392A" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M15 30H33L30.5 40C27.5 42 20.5 42 17.5 40Z" fill="#FFFBF2" stroke="#17392A" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M20 35H28" stroke="#17392A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="brand__word">soft spot<small>frozen yoghurt</small></span>
+          </a>
+          <p>Frozen yoghurt with a little tart and a lot of heart, made in Queenstown.</p>
+        </div>
+
+        <div class="site-footer__col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#builder">Build a cup</a></li>
+            <li><a href="#story">Our story</a></li>
+            <li><a href="#visit">Visit us</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h3>About the demo</h3>
+          <ul>
+            <li><a href="https://github.com/chuanbinp/agent-harness">Built with agent-harness</a></li>
+            <li><a href="#club">Soft Club</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h3>Come by</h3>
+          <address>Margaret Market<br>38 Margaret Drive<br>Singapore 141038</address>
+          <p class="site-footer__hours">Daily from 11am<br>Fri &amp; Sat till 10pm</p>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span id="footer-year">2025</span> Soft Spot Froyo. Made with live cultures and good intentions.</p>
+        <p>Fictional concept · No orders or sign-ups</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

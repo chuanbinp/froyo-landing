@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" fill="none">
+  <defs>
+    <linearGradient id="cupGrad" x1="210" y1="455" x2="430" y2="672" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="0.62" stop-color="#FFF8EA"/>
+      <stop offset="1" stop-color="#EEE0C6"/>
+    </linearGradient>
+    <linearGradient id="froyoGrad" x1="300" y1="170" x2="345" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFB"/>
+      <stop offset="0.56" stop-color="#FFF9EE"/>
+      <stop offset="1" stop-color="#F0E1C9"/>
+    </linearGradient>
+    <linearGradient id="froyoShade" x1="330" y1="280" x2="400" y2="475" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D8C6AA" stop-opacity="0"/>
+      <stop offset="1" stop-color="#D8C6AA" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="mango" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD45C"/>
+      <stop offset="1" stop-color="#FFAA2B"/>
+    </linearGradient>
+    <linearGradient id="berry" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7B86"/>
+      <stop offset="1" stop-color="#E83E52"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#17392A" flood-opacity="0.15"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="320" cy="692" rx="166" ry="21" fill="#17392A" opacity=".14" filter="url(#blur)"/>
+
+  <!-- floating fruit behind cup -->
+  <g transform="translate(92 574) rotate(-18)">
+    <rect x="-27" y="-27" width="54" height="54" rx="13" fill="url(#mango)" stroke="#17392A" stroke-width="5"/>
+    <path d="M-12 -15 L-1 -23" stroke="#FFF2B8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(120 654) rotate(12)">
+    <rect x="-22" y="-22" width="44" height="44" rx="11" fill="#FFC848" stroke="#17392A" stroke-width="5"/>
+    <path d="M-10 -12 L-2 -18" stroke="#FFF2B8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(548 610) rotate(16)">
+    <path d="M0 9C14-8 41-8 49 8C54 30 32 58 24 65C16 58-7 31 0 9Z" fill="url(#berry)" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M10 15C21 4 35 5 39 14C41 27 28 45 23 52C18 45 4 29 10 15Z" fill="#FFB2B8" opacity=".78"/>
+    <path d="M10 3C18-8 33-8 41 1C33 8 19 10 10 3Z" fill="#3E8B55" stroke="#17392A" stroke-width="4"/>
+    <g fill="#FFE6C7"><ellipse cx="18" cy="26" rx="2" ry="3"/><ellipse cx="30" cy="21" rx="2" ry="3"/><ellipse cx="25" cy="37" rx="2" ry="3"/><ellipse cx="14" cy="38" rx="2" ry="3"/></g>
+  </g>
+
+  <!-- sparkles -->
+  <path d="M506 186C508 201 512 205 527 207C512 209 508 213 506 228C504 213 500 209 485 207C500 205 504 201 506 186Z" fill="#FF6B57" stroke="#17392A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M159 274C161 285 164 288 175 290C164 292 161 295 159 306C157 295 154 292 143 290C154 288 157 285 159 274Z" fill="#FFD15C" stroke="#17392A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M520 474C521 481 523 483 530 484C523 485 521 487 520 494C519 487 517 485 510 484C517 483 519 481 520 474Z" fill="#FFD15C" stroke="#17392A" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- cup body -->
+  <g filter="url(#shadow)">
+    <path d="M203 460L253 652C287 679 353 679 387 652L437 460Z" fill="url(#cupGrad)" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M220 484L264 636" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".72"/>
+    <path d="M421 484L381 636" stroke="#E5D3B8" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+  </g>
+
+  <!-- cup rim (behind the swirl) -->
+  <ellipse cx="320" cy="460" rx="118" ry="28" fill="#FFFDF7" stroke="#17392A" stroke-width="5"/>
+  <ellipse cx="320" cy="460" rx="92" ry="16" fill="#E9DBC3"/>
+
+  <!-- froyo: lower tier, sitting inside the cup mouth -->
+  <g filter="url(#shadow)">
+    <path d="M238 470C222 450 224 414 247 397C252 369 277 353 303 359C320 339 351 338 372 354C396 348 420 362 430 384C444 400 441 433 426 453C418 474 391 487 330 487C283 487 252 481 238 470Z" fill="url(#froyoGrad)" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M250 443C279 468 369 477 425 446C417 469 383 483 330 483C288 482 260 467 250 443Z" fill="url(#froyoShade)" opacity=".82"/>
+  </g>
+
+  <!-- front rim lip: the swirl rises from behind it -->
+  <path d="M202 460A118 28 0 0 0 438 460L412 460A92 16 0 0 1 228 460Z" fill="#FFFDF7" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M237 472C275 484 365 484 403 472" stroke="#E5D3B8" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+
+  <!-- froyo: second tier -->
+  <g filter="url(#shadow)">
+    <path d="M258 397C246 379 247 350 268 337C274 312 296 301 318 306C332 287 357 286 373 301C394 296 415 308 421 328C433 341 430 369 414 385C406 401 385 410 341 411C297 412 272 409 258 397Z" fill="url(#froyoGrad)" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M270 368C309 392 372 398 419 370C411 393 386 407 342 410C301 412 279 398 270 368Z" fill="#E2D0B4" opacity=".66"/>
+  </g>
+
+  <!-- froyo: third tier -->
+  <g filter="url(#shadow)">
+    <path d="M282 329C268 319 266 295 282 279C286 256 306 244 326 250C341 235 362 238 372 253C389 250 401 264 398 280C409 292 405 314 390 324C381 337 360 343 331 342C308 342 292 338 282 329Z" fill="url(#froyoGrad)" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M286 305C311 325 358 331 397 309C389 327 370 340 331 341C303 341 290 329 286 305Z" fill="#E2D0B4" opacity=".62"/>
+  </g>
+
+  <!-- froyo: top tier and curl -->
+  <g filter="url(#shadow)">
+    <path d="M314 260C302 250 303 231 317 222C321 205 338 199 351 207C362 195 379 200 382 214C392 219 394 234 385 244C377 256 361 263 341 263C330 263 320 263 314 260Z" fill="#FFFDF8" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M348 213C345 191 363 176 381 181C394 168 417 172 419 190C421 207 406 217 393 211C383 225 363 228 348 213Z" fill="#FFFDF8" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M371 205C373 192 385 185 397 191" stroke="#E0CEB3" stroke-width="5" stroke-linecap="round"/>
+    <path d="M329 238C334 230 344 226 353 229" stroke="#E0CEB3" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- toppings: mango -->
+  <g transform="translate(272 300) rotate(-14)">
+    <rect x="-24" y="-24" width="48" height="48" rx="12" fill="url(#mango)" stroke="#17392A" stroke-width="5"/>
+    <path d="M-11 -12 L-1 -20" stroke="#FFF2B8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(304 263) rotate(10)">
+    <rect x="-18" y="-18" width="36" height="36" rx="9" fill="#FFD45C" stroke="#17392A" stroke-width="5"/>
+    <path d="M-8 -9 L0 -15" stroke="#FFF2B8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- toppings: blueberries -->
+  <g stroke="#17392A" stroke-width="4">
+    <circle cx="338" cy="294" r="13" fill="#55558C"/>
+    <circle cx="362" cy="313" r="11" fill="#47477B"/>
+    <circle cx="316" cy="315" r="10" fill="#66669D"/>
+  </g>
+  <g fill="#B9B9E2"><circle cx="334" cy="290" r="3"/><circle cx="359" cy="309" r="2.5"/><circle cx="313" cy="312" r="2"/></g>
+
+  <!-- toppings: strawberry -->
+  <g transform="translate(382 252) rotate(14)">
+    <path d="M0 9C14-8 41-8 49 8C54 30 32 58 24 65C16 58-7 31 0 9Z" fill="url(#berry)" stroke="#17392A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M10 15C21 4 35 5 39 14C41 27 28 45 23 52C18 45 4 29 10 15Z" fill="#FFB2B8" opacity=".78"/>
+    <path d="M10 3C18-8 33-8 41 1C33 8 19 10 10 3Z" fill="#3E8B55" stroke="#17392A" stroke-width="4"/>
+    <g fill="#FFE6C7"><ellipse cx="18" cy="26" rx="2" ry="3"/><ellipse cx="30" cy="21" rx="2" ry="3"/><ellipse cx="25" cy="37" rx="2" ry="3"/><ellipse cx="14" cy="38" rx="2" ry="3"/></g>
+  </g>
+
+  <!-- mint -->
+  <g transform="translate(408 216) rotate(20)">
+    <path d="M0 0C8-20 31-23 42-10C31 10 13 14 0 0Z" fill="#5AA36A" stroke="#17392A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M6 -2C15-7 25-10 34-10" stroke="#17392A" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- cup label -->
+  <g fill="#17392A">
+    <text x="320" y="564" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" font-weight="700" letter-spacing="-3">soft</text>
+    <text x="320" y="617" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" font-weight="700" letter-spacing="-3">spot</text>
+    <text x="320" y="640" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="8.4" font-weight="700" letter-spacing="1.8">FROZEN YOGHURT</text>
+  </g>
+  <path d="M288 651C304 657 336 657 352 651" stroke="#17392A" stroke-width="3.5" stroke-linecap="round" opacity=".26"/>
+</svg>
